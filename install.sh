@@ -66,6 +66,7 @@ step_okular()     { say "Okular";     run fp org.kde.okular; }
 step_librecad()   { say "LibreCAD";   run fp org.librecad.librecad; }
 step_steam()      { say "Steam";      run fp com.valvesoftware.Steam; }
 step_blender()    { say "Blender";    run fp org.blender.Blender; }
+step_krita()      { say "Krita";      run fp org.kde.krita; }
 step_vlc()        { say "VLC";        run fp org.videolan.VLC; }
 step_aimp() {
   say "AIMP"
@@ -225,7 +226,7 @@ EOF
 
 # ---- run ---------------------------------------------------------------------
 ALL=(base docker zed 7zip cryptomator brave telegram claude reaper vital resolve freecad shutter
-     mediafetch mtc affinity mixxx vlc aimp gimp inkscape libreoffice okular librecad steam blender localsend obs digikam ddj1000 focusrite laptop stremio odoo)
+     mediafetch mtc affinity mixxx vlc aimp gimp inkscape libreoffice okular librecad steam blender krita localsend obs digikam ddj1000 focusrite laptop stremio odoo)
 TARGETS=("${@:-${ALL[@]}}")
 [ $# -gt 0 ] && [[ " ${TARGETS[*]} " != *" base "* ]] && step_base
 for t in "${TARGETS[@]}"; do "step_$t" || warn "step $t had errors"; done
