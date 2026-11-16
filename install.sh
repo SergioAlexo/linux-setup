@@ -79,6 +79,20 @@ step_virtualbox() {
 }
 step_gparted()    { say "GParted";    have gparted || run pkg gparted; }
 step_git()        { say "Git";        have git || run pkg git; }
+step_desktoptools() {
+  say "Desktop tools (Spotlight/PowerToys equivalents)"
+  # Ulauncher: launcher (Spotlight / PowerToys Run). Native install, since its sandboxed Flatpak can't launch host apps well.
+  if [ $PM = apt ]; then
+    have ulauncher || { sudo add-apt-repository -y ppa:agornostal/ulauncher && sudo apt-get update && run pkg ulauncher || run pkg ulauncher; }
+  else run pkg ulauncher; fi
+  run fp com.github.tenderowl.frog          # Text Extractor (OCR from screen)
+  run fp com.github.hluk.copyq              # clipboard history
+  run fp com.mattjakeman.ExtensionManager   # enable GNOME extensions
+  run pkg gpick                             # Color Picker
+  run pkg input-remapper                    # Keyboard Manager
+  sudo systemctl enable --now input-remapper 2>/dev/null
+  need_manual "Desktop tools: open Extension Manager and enable Caffeine (Awake) and Clipboard Indicator if you want them. Tiling Assistant (FancyZones) is built in: Settings > Multitasking. Set Ulauncher's hotkey to Ctrl+Space (it defaults to Ctrl+Space; autostart is in its preferences)"
+}
 step_vlc()        { say "VLC";        run fp org.videolan.VLC; }
 step_aimp() {
   say "AIMP"
@@ -238,7 +252,7 @@ EOF
 
 # ---- run ---------------------------------------------------------------------
 ALL=(base docker zed 7zip cryptomator brave telegram claude reaper vital resolve freecad shutter
-     mediafetch mtc affinity mixxx vlc aimp gimp inkscape libreoffice okular librecad steam blender krita virtualbox gparted git localsend obs digikam ddj1000 focusrite laptop stremio odoo)
+     mediafetch mtc affinity mixxx vlc aimp gimp inkscape libreoffice okular librecad steam blender krita virtualbox gparted git desktoptools localsend obs digikam ddj1000 focusrite laptop stremio odoo)
 TARGETS=("${@:-${ALL[@]}}")
 [ $# -gt 0 ] && [[ " ${TARGETS[*]} " != *" base "* ]] && step_base
 for t in "${TARGETS[@]}"; do "step_$t" || warn "step $t had errors"; done
