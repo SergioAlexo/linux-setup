@@ -59,6 +59,13 @@ step_obs()        { say "OBS Studio"; run fp com.obsproject.Studio; }
 step_digikam()    { say "digiKam";    run fp org.kde.digikam; }
 step_stremio()    { say "Stremio";    run fp com.stremio.Stremio; }
 
+step_vlc()        { say "VLC";        run fp org.videolan.VLC; }
+step_aimp() {
+  say "AIMP"
+  need_manual "AIMP: Windows/Android only, no Linux version. Installing Audacious (skinnable, AIMP-like) instead; remove the step if you don't want it"
+  run fp org.atheme.audacious
+}
+
 step_claude() {
   say "Claude Code (CLI) - there is no official Claude Desktop build for Linux"
   have claude || curl -fsSL https://claude.ai/install.sh | bash
@@ -211,7 +218,7 @@ EOF
 
 # ---- run ---------------------------------------------------------------------
 ALL=(base docker zed 7zip cryptomator brave telegram claude reaper vital resolve freecad shutter
-     mediafetch mtc affinity mixxx localsend obs digikam ddj1000 focusrite laptop stremio odoo)
+     mediafetch mtc affinity mixxx vlc aimp localsend obs digikam ddj1000 focusrite laptop stremio odoo)
 TARGETS=("${@:-${ALL[@]}}")
 [ $# -gt 0 ] && [[ " ${TARGETS[*]} " != *" base "* ]] && step_base
 for t in "${TARGETS[@]}"; do "step_$t" || warn "step $t had errors"; done
