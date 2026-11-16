@@ -59,6 +59,8 @@ step_obs()        { say "OBS Studio"; run fp com.obsproject.Studio; }
 step_digikam()    { say "digiKam";    run fp org.kde.digikam; }
 step_stremio()    { say "Stremio";    run fp com.stremio.Stremio; }
 
+step_gimp()       { say "GIMP";       run fp org.gimp.GIMP; }
+step_inkscape()   { say "Inkscape";   run fp org.inkscape.Inkscape; }
 step_vlc()        { say "VLC";        run fp org.videolan.VLC; }
 step_aimp() {
   say "AIMP"
@@ -218,7 +220,7 @@ EOF
 
 # ---- run ---------------------------------------------------------------------
 ALL=(base docker zed 7zip cryptomator brave telegram claude reaper vital resolve freecad shutter
-     mediafetch mtc affinity mixxx vlc aimp localsend obs digikam ddj1000 focusrite laptop stremio odoo)
+     mediafetch mtc affinity mixxx vlc aimp gimp inkscape localsend obs digikam ddj1000 focusrite laptop stremio odoo)
 TARGETS=("${@:-${ALL[@]}}")
 [ $# -gt 0 ] && [[ " ${TARGETS[*]} " != *" base "* ]] && step_base
 for t in "${TARGETS[@]}"; do "step_$t" || warn "step $t had errors"; done
