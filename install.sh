@@ -184,12 +184,12 @@ step_focusrite() {
 }
 
 step_laptop() {
-  say "MSI Prestige 14 Evo (Intel) drivers/firmware"
+  say "MSI Prestige 14 Evo (13th-gen Intel, Iris Xe) drivers/firmware"
   # Intel Evo laptops mostly need: recent kernel, linux-firmware (Wi-Fi/BT), SOF firmware (audio),
   # Intel media driver (video decode/encode, helps Resolve/OBS), microcode, and power management.
   local kmaj kmin; IFS=. read -r kmaj kmin _ < <(uname -r)
-  if [ "$kmaj" -lt 6 ] || { [ "$kmaj" -eq 6 ] && [ "$kmin" -lt 8 ]; }; then
-    need_manual "Kernel $(uname -r) is old: Core Ultra (Meteor Lake) wants 6.8+ for graphics/audio/NPU. Use Ubuntu 24.04+ (HWE kernel) or Fedora/Arch"
+  if [ "$kmaj" -lt 6 ] || { [ "$kmaj" -eq 6 ] && [ "$kmin" -lt 2 ]; }; then
+    need_manual "Kernel $(uname -r) is old: 13th-gen Intel (Raptor Lake, Iris Xe) wants 6.2+ for graphics, Wi-Fi/Bluetooth and audio. Use Ubuntu 22.04 HWE or 24.04+"
   fi
   case $PM in
     apt)
