@@ -78,6 +78,7 @@ step_virtualbox() {
   need_manual "VirtualBox: if Secure Boot is on, you'll get a MOK enrollment prompt at next reboot (set a password, choose Enroll MOK), or the kernel modules won't load. Log out/in for the vboxusers group"
 }
 step_gparted()    { say "GParted";    have gparted || run pkg gparted; }
+step_git()        { say "Git";        have git || run pkg git; }
 step_vlc()        { say "VLC";        run fp org.videolan.VLC; }
 step_aimp() {
   say "AIMP"
@@ -237,7 +238,7 @@ EOF
 
 # ---- run ---------------------------------------------------------------------
 ALL=(base docker zed 7zip cryptomator brave telegram claude reaper vital resolve freecad shutter
-     mediafetch mtc affinity mixxx vlc aimp gimp inkscape libreoffice okular librecad steam blender krita virtualbox gparted localsend obs digikam ddj1000 focusrite laptop stremio odoo)
+     mediafetch mtc affinity mixxx vlc aimp gimp inkscape libreoffice okular librecad steam blender krita virtualbox gparted git localsend obs digikam ddj1000 focusrite laptop stremio odoo)
 TARGETS=("${@:-${ALL[@]}}")
 [ $# -gt 0 ] && [[ " ${TARGETS[*]} " != *" base "* ]] && step_base
 for t in "${TARGETS[@]}"; do "step_$t" || warn "step $t had errors"; done
