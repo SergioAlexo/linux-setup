@@ -157,16 +157,35 @@ step_focusrite() {
 }
 
 step_laptop() {
-  say "Laptop drivers/firmware (generic; tell me the model for specifics)"
+  say "MSI Prestige 14 Evo (Intel) drivers/firmware"
+  # Intel Evo laptops mostly need: recent kernel, linux-firmware (Wi-Fi/BT), SOF firmware (audio),
+  # Intel media driver (video decode/encode, helps Resolve/OBS), microcode, and power management.
+  local kmaj kmin; IFS=. read -r kmaj kmin _ < <(uname -r)
+  if [ "$kmaj" -lt 6 ] || { [ "$kmaj" -eq 6 ] && [ "$kmin" -lt 8 ]; }; then
+    need_manual "Kernel $(uname -r) is old: Core Ultra (Meteor Lake) wants 6.8+ for graphics/audio/NPU. Use Ubuntu 24.04+ (HWE kernel) or Fedora/Arch"
+  fi
   case $PM in
     apt)
-      run pkg fwupd
-      have ubuntu-drivers && sudo ubuntu-drivers autoinstall
-      run pkg linux-firmware ;;
-    dnf)    run pkg fwupd; run pkg linux-firmware ;;
-    pacman) run pkg fwupd; run pkg linux-firmware ;;
+      run pkg fwupd; run pkg linux-firmware
+      run pkg firmware-sof-signed || run pkg sof-firmware
+      run pkg intel-microcode
+      run pkg intel-media-va-driver-non-free || run pkg intel-media-va-driver
+      run pkg vainfo; run pkg intel-gpu-tools
+      run pkg thermald; run pkg power-profiles-daemon
+      run pkg bluez; have ubuntu-drivers && sudo ubuntu-drivers autoinstall ;;
+    dnf)
+      run pkg fwupd; run pkg linux-firmware; run pkg alsa-sof-firmware
+      run pkg intel-media-driver; run pkg libva-utils; run pkg thermald; run pkg power-profiles-daemon ;;
+    pacman)
+      run pkg fwupd; run pkg linux-firmware; run pkg sof-firmware
+      run pkg intel-media-driver; run pkg libva-utils; run pkg thermald; run pkg power-profiles-daemon ;;
   esac
+  sudo systemctl enable --now thermald 2>/dev/null
   sudo fwupdmgr refresh --force; sudo fwupdmgr update -y
+  # MSI embedded-controller driver (fan/battery-threshold/keyboard backlight): supported models are
+  # limited and Prestige coverage is not guaranteed, so this is only a check, not an install.
+  if [ -d /sys/devices/platform/msi-ec ]; then echo "msi-ec active"; else
+    echo "msi-ec not active: battery charge limit may not be controllable from Linux (check BIOS for a charge-limit option)"; fi
 }
 
 step_odoo() {
