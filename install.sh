@@ -63,6 +63,7 @@ step_gimp()       { say "GIMP";       run fp org.gimp.GIMP; }
 step_inkscape()   { say "Inkscape";   run fp org.inkscape.Inkscape; }
 step_libreoffice(){ say "LibreOffice"; run fp org.libreoffice.LibreOffice; }
 step_okular()     { say "Okular";     run fp org.kde.okular; }
+step_pdfarranger(){ say "PDF Arranger"; run fp com.github.jeromerobert.pdfarranger; }
 step_librecad()   { say "LibreCAD";   run fp org.librecad.librecad; }
 step_steam()      { say "Steam";      run fp com.valvesoftware.Steam; }
 step_blender()    { say "Blender";    run fp org.blender.Blender; }
@@ -252,7 +253,7 @@ EOF
 
 # ---- run ---------------------------------------------------------------------
 ALL=(base docker zed 7zip cryptomator brave telegram claude reaper vital resolve freecad shutter
-     mediafetch mtc affinity mixxx vlc aimp gimp inkscape libreoffice okular librecad steam blender krita virtualbox gparted git desktoptools localsend obs digikam ddj1000 focusrite laptop stremio odoo)
+     mediafetch mtc affinity mixxx vlc aimp gimp inkscape libreoffice okular pdfarranger librecad steam blender krita virtualbox gparted git desktoptools localsend obs digikam ddj1000 focusrite laptop stremio odoo)
 TARGETS=("${@:-${ALL[@]}}")
 [ $# -gt 0 ] && [[ " ${TARGETS[*]} " != *" base "* ]] && step_base
 for t in "${TARGETS[@]}"; do "step_$t" || warn "step $t had errors"; done
