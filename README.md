@@ -6,7 +6,8 @@ One-command Linux setup (Ubuntu/Debian, partial Fedora/Arch).
     ./install.sh              # everything
     ./install.sh obs brave    # only some steps
 
-Manual steps (login-gated downloads: DaVinci Resolve, Vital; Shutter Encoder) are listed at the end of the run.
+Manual steps (login-gated downloads: DaVinci Resolve, Vital; Shutter Encoder, AIMP; firmware updates) are listed at the end of the run.
+Odoo answers on this machine only (http://localhost:8069); its database password is generated into `~/odoo/.env`.
 
 ## What it installs
 
@@ -102,6 +103,7 @@ Manual steps (login-gated downloads: DaVinci Resolve, Vital; Shutter Encoder) ar
 <td align="center" valign="top" width="170"><img src='https://cdn.simpleicons.org/docker' width='48' height='48' alt=''><br><b>Docker</b><br><sub>Containers<br><code>docker</code></sub></td>
 <td align="center" valign="top" width="170"><img src='https://dl.flathub.org/media/dev/zed/Zed/84d65dbadee8c5ab1d291386f8eb0186/icons/128x128/dev.zed.Zed.png' width='48' height='48' alt=''><br><b>Zed</b><br><sub>Fast code editor<br><code>zed</code></sub></td>
 <td align="center" valign="top" width="170"><img src='https://cdn.simpleicons.org/claude' width='48' height='48' alt=''><br><b>Claude Code</b><br><sub>AI coding agent in the terminal<br><code>claude</code></sub></td>
+<td align="center" valign="top" width="170"><img src='https://cdn.simpleicons.org/claude' width='48' height='48' alt=''><br><b>Claude Desktop</b><br><sub>Claude app (beta): chat, Cowork and Claude Code<br><code>claude</code></sub></td>
 </tr>
 </table>
 
@@ -147,6 +149,7 @@ Manual steps (login-gated downloads: DaVinci Resolve, Vital; Shutter Encoder) ar
 <td align="center" valign="top" width="170"><img src='https://cdn.simpleicons.org/flatpak' width='48' height='48' alt=''><br><b>Flatpak + Flathub</b><br><sub>App installer used for most desktop apps<br><code>base</code></sub></td>
 <td align="center" valign="top" width="170"><img src='https://cdn.simpleicons.org/curl' width='48' height='48' alt=''><br><b>curl</b><br><sub>Command-line downloader<br><code>base</code></sub></td>
 <td align="center" valign="top" width="170">⬇️<br><b>wget</b><br><sub>Command-line downloader<br><code>base</code></sub></td>
+<td align="center" valign="top" width="170">📦<br><b>unzip</b><br><sub>Unpacks downloaded zip installers<br><code>base</code></sub></td>
 <td align="center" valign="top" width="170"><img src='https://cdn.simpleicons.org/letsencrypt' width='48' height='48' alt=''><br><b>ca-certificates</b><br><sub>Trusted HTTPS certificates<br><code>base</code></sub></td>
 </tr>
 </table>
