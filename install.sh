@@ -103,6 +103,24 @@ step_minecraft()  { say "Minecraft Launcher"; run fp com.mojang.Minecraft; }
 # Ubuntu ships these two preinstalled; the Flatpak is only for distros that do not.
 step_firefox()    { say "Firefox";     have firefox     || run fp org.mozilla.firefox; }
 step_thunderbird(){ say "Thunderbird"; have thunderbird || run fp org.mozilla.Thunderbird; }
+step_qflipper() {
+  say "qFlipper (Flipper Zero)"
+  run fp one.flipperzero.qFlipper
+  # The Flatpak cannot install USB rules on the host, and without them the Flipper is not accessible.
+  # Copied from flipperdevices/qFlipper, installer-assets/udev/42-flipperzero.rules
+  sudo tee /etc/udev/rules.d/42-flipperzero.rules >/dev/null <<'EOF'
+#Flipper Zero serial port
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5740", ATTRS{manufacturer}=="Flipper Devices Inc.", TAG+="uaccess", GROUP="dialout"
+#Flipper Zero DFU
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="df11", ATTRS{manufacturer}=="STMicroelectronics", TAG+="uaccess", GROUP="dialout"
+#Flipper ESP32s2 BlackMagic
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="303a", ATTRS{idProduct}=="40??", ATTRS{manufacturer}=="Flipper Devices Inc.", TAG+="uaccess", GROUP="dialout"
+#Flipper U2F
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5741", ATTRS{manufacturer}=="Flipper Devices Inc.", ENV{ID_SECURITY_TOKEN}="1"
+EOF
+  sudo udevadm control --reload-rules && sudo udevadm trigger
+}
+
 step_vlc()        { say "VLC";        run fp org.videolan.VLC; }
 step_aimp() {
   say "AIMP"
@@ -332,7 +350,7 @@ EOF
 
 # ---- run ---------------------------------------------------------------------
 ALL=(base docker zed 7zip cryptomator brave firefox thunderbird telegram claude reaper vital resolve freecad shutter
-     mediafetch mtc affinity mixxx vlc aimp gimp inkscape libreoffice okular pdfarranger librecad steam blender krita virtualbox gparted git desktoptools localsend filezilla minecraft obs digikam ddj1000 focusrite laptop stremio odoo)
+     mediafetch mtc affinity mixxx vlc aimp gimp inkscape libreoffice okular pdfarranger librecad steam blender krita virtualbox gparted git qflipper desktoptools localsend filezilla minecraft obs digikam ddj1000 focusrite laptop stremio odoo)
 TARGETS=("${@:-${ALL[@]}}")
 [ $# -gt 0 ] && [[ " ${TARGETS[*]} " != *" base "* ]] && step_base
 for t in "${TARGETS[@]}"; do "step_$t" || warn "step $t had errors"; done

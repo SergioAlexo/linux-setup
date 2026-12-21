@@ -103,10 +103,13 @@ Odoo answers on this machine only (http://localhost:8069); its database password
 
 <table>
 <tr>
+<td align="center" valign="top" width="170"><img src='https://dl.flathub.org/media/one/flipperzero/qFlipper/07e059f2ff748e112ba1dd996b3e0576/icons/128x128/one.flipperzero.qFlipper.png' width='48' height='48' alt=''><br><b>qFlipper</b><br><sub>Flipper Zero firmware updates and file management<br><code>qflipper</code></sub></td>
 <td align="center" valign="top" width="170"><img src='https://cdn.simpleicons.org/git' width='48' height='48' alt=''><br><b>Git</b><br><sub>Version control<br><code>git / base</code></sub></td>
 <td align="center" valign="top" width="170"><img src='https://cdn.simpleicons.org/docker' width='48' height='48' alt=''><br><b>Docker</b><br><sub>Containers<br><code>docker</code></sub></td>
 <td align="center" valign="top" width="170"><img src='https://dl.flathub.org/media/dev/zed/Zed/84d65dbadee8c5ab1d291386f8eb0186/icons/128x128/dev.zed.Zed.png' width='48' height='48' alt=''><br><b>Zed</b><br><sub>Fast code editor<br><code>zed</code></sub></td>
 <td align="center" valign="top" width="170"><img src='https://cdn.simpleicons.org/claude' width='48' height='48' alt=''><br><b>Claude Code</b><br><sub>AI coding agent in the terminal<br><code>claude</code></sub></td>
+</tr>
+<tr>
 <td align="center" valign="top" width="170"><img src='https://cdn.simpleicons.org/claude' width='48' height='48' alt=''><br><b>Claude Desktop</b><br><sub>Claude app (beta): chat, Cowork and Claude Code<br><code>claude</code></sub></td>
 </tr>
 </table>
