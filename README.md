@@ -96,6 +96,7 @@ Odoo answers on this machine only (http://localhost:8069); its database password
 <td align="center" valign="top" width="170"><img src='https://dl.flathub.org/media/org/qbittorrent/qBittorrent/6cee0ee608af55b4fd26e6f86ae7d35e/icons/128x128/org.qbittorrent.qBittorrent.png' width='48' height='48' alt=''><br><b>qBittorrent</b><br><sub>BitTorrent client<br><code>qbittorrent</code></sub></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="170"><img src='https://dl.flathub.org/media/com/rustdesk/RustDesk/a7278ce08030113a1ca135044d0848e7/icons/128x128/com.rustdesk.RustDesk.png' width='48' height='48' alt=''><br><b>RustDesk</b><br><sub>Remote desktop<br><code>rustdesk</code></sub></td>
 <td align="center" valign="top" width="170"><img src='https://dl.flathub.org/media/org/telegram/desktop/b664a60b167b8faad664ec5fe22480fd/icons/128x128/org.telegram.desktop.png' width='48' height='48' alt=''><br><b>Telegram</b><br><sub>Messenger<br><code>telegram</code></sub></td>
 <td align="center" valign="top" width="170"><img src='https://dl.flathub.org/media/org/localsend/localsend_app/a8fed0f494ad04d48ee5e053d54e3f4a/icons/128x128/org.localsend.localsend_app.png' width='48' height='48' alt=''><br><b>LocalSend</b><br><sub>Send files between devices on your network<br><code>localsend</code></sub></td>
 </tr>

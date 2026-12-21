@@ -122,6 +122,7 @@ EOF
 }
 
 step_qbittorrent(){ say "qBittorrent"; run fp org.qbittorrent.qBittorrent; }
+step_rustdesk()   { say "RustDesk"; run fp com.rustdesk.RustDesk; }
 step_vlc()        { say "VLC";        run fp org.videolan.VLC; }
 step_aimp() {
   say "AIMP"
@@ -358,7 +359,7 @@ EOF
 }
 
 # ---- run ---------------------------------------------------------------------
-ALL=(base docker zed 7zip cryptomator brave firefox thunderbird telegram qbittorrent claude reaper vital resolve freecad shutter
+ALL=(base docker zed 7zip cryptomator brave firefox thunderbird telegram qbittorrent rustdesk claude reaper vital resolve freecad shutter
      mediafetch mtc lumendmx affinity mixxx vlc aimp gimp inkscape libreoffice okular pdfarranger librecad steam blender krita virtualbox gparted git qflipper desktoptools localsend filezilla minecraft obs digikam ddj1000 focusrite laptop stremio odoo)
 TARGETS=("${@:-${ALL[@]}}")
 [ $# -gt 0 ] && [[ " ${TARGETS[*]} " != *" base "* ]] && step_base
