@@ -149,6 +149,7 @@ Odoo answers on this machine only (http://localhost:8069); its database password
 <td align="center" valign="top" width="170"><img src='https://cdn.simpleicons.org/flatpak' width='48' height='48' alt=''><br><b>Flatpak + Flathub</b><br><sub>App installer used for most desktop apps<br><code>base</code></sub></td>
 <td align="center" valign="top" width="170"><img src='https://cdn.simpleicons.org/curl' width='48' height='48' alt=''><br><b>curl</b><br><sub>Command-line downloader<br><code>base</code></sub></td>
 <td align="center" valign="top" width="170">⬇️<br><b>wget</b><br><sub>Command-line downloader<br><code>base</code></sub></td>
+<td align="center" valign="top" width="170">📦<br><b>unzip</b><br><sub>Unpacks downloaded zip installers<br><code>base</code></sub></td>
 <td align="center" valign="top" width="170"><img src='https://cdn.simpleicons.org/letsencrypt' width='48' height='48' alt=''><br><b>ca-certificates</b><br><sub>Trusted HTTPS certificates<br><code>base</code></sub></td>
 </tr>
 </table>
