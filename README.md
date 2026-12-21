@@ -93,9 +93,10 @@ Odoo answers on this machine only (http://localhost:8069); its database password
 <td align="center" valign="top" width="170"><img src='https://dl.flathub.org/media/com/brave/Browser/db19c7e5edeb7cba2ef27155697b5fb4/icons/128x128/com.brave.Browser.png' width='48' height='48' alt=''><br><b>Brave</b><br><sub>Privacy-focused web browser<br><code>brave</code></sub></td>
 <td align="center" valign="top" width="170"><img src='https://dl.flathub.org/media/icons/128x128/org.mozilla.firefox.png' width='48' height='48' alt=''><br><b>Firefox</b><br><sub>Web browser<br><code>firefox</code></sub></td>
 <td align="center" valign="top" width="170"><img src='https://dl.flathub.org/media/icons/128x128/org.mozilla.Thunderbird.png' width='48' height='48' alt=''><br><b>Thunderbird</b><br><sub>Email and calendar<br><code>thunderbird</code></sub></td>
-<td align="center" valign="top" width="170"><img src='https://dl.flathub.org/media/org/telegram/desktop/b664a60b167b8faad664ec5fe22480fd/icons/128x128/org.telegram.desktop.png' width='48' height='48' alt=''><br><b>Telegram</b><br><sub>Messenger<br><code>telegram</code></sub></td>
+<td align="center" valign="top" width="170"><img src='https://dl.flathub.org/media/org/qbittorrent/qBittorrent/6cee0ee608af55b4fd26e6f86ae7d35e/icons/128x128/org.qbittorrent.qBittorrent.png' width='48' height='48' alt=''><br><b>qBittorrent</b><br><sub>BitTorrent client<br><code>qbittorrent</code></sub></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="170"><img src='https://dl.flathub.org/media/org/telegram/desktop/b664a60b167b8faad664ec5fe22480fd/icons/128x128/org.telegram.desktop.png' width='48' height='48' alt=''><br><b>Telegram</b><br><sub>Messenger<br><code>telegram</code></sub></td>
 <td align="center" valign="top" width="170"><img src='https://dl.flathub.org/media/org/localsend/localsend_app/a8fed0f494ad04d48ee5e053d54e3f4a/icons/128x128/org.localsend.localsend_app.png' width='48' height='48' alt=''><br><b>LocalSend</b><br><sub>Send files between devices on your network<br><code>localsend</code></sub></td>
 </tr>
 </table>
