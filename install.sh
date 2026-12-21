@@ -94,6 +94,8 @@ step_desktoptools() {
   sudo systemctl enable --now input-remapper 2>/dev/null
   need_manual "Desktop tools: open Extension Manager and enable Caffeine (Awake) and Clipboard Indicator if you want them. Tiling Assistant (FancyZones) is built in: Settings > Multitasking. Set Ulauncher's hotkey to Ctrl+Space (it defaults to Ctrl+Space; autostart is in its preferences)"
 }
+step_filezilla()  { say "FileZilla (WinSCP has no Linux version)"; run fp org.filezillaproject.Filezilla; }
+step_minecraft()  { say "Minecraft Launcher"; run fp com.mojang.Minecraft; }
 step_vlc()        { say "VLC";        run fp org.videolan.VLC; }
 step_aimp() {
   say "AIMP"
@@ -253,7 +255,7 @@ EOF
 
 # ---- run ---------------------------------------------------------------------
 ALL=(base docker zed 7zip cryptomator brave telegram claude reaper vital resolve freecad shutter
-     mediafetch mtc affinity mixxx vlc aimp gimp inkscape libreoffice okular pdfarranger librecad steam blender krita virtualbox gparted git desktoptools localsend obs digikam ddj1000 focusrite laptop stremio odoo)
+     mediafetch mtc affinity mixxx vlc aimp gimp inkscape libreoffice okular pdfarranger librecad steam blender krita virtualbox gparted git desktoptools localsend filezilla minecraft obs digikam ddj1000 focusrite laptop stremio odoo)
 TARGETS=("${@:-${ALL[@]}}")
 [ $# -gt 0 ] && [[ " ${TARGETS[*]} " != *" base "* ]] && step_base
 for t in "${TARGETS[@]}"; do "step_$t" || warn "step $t had errors"; done
