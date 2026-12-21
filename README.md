@@ -25,6 +25,7 @@ Odoo answers on this machine only (http://localhost:8069); its database password
 </tr>
 <tr>
 <td align="center" valign="top" width="170"><img src='https://raw.githubusercontent.com/SergioAlexo/music-tag-cleaner/HEAD/src-tauri/icons/128x128.png' width='48' height='48' alt=''><br><b>Music Tag Cleaner</b><br><sub>Your DJ library tag editor<br><code>mtc</code></sub></td>
+<td align="center" valign="top" width="170"><img src='https://raw.githubusercontent.com/SergioAlexo/lumendmx/HEAD/src-tauri/icons/icon.png' width='48' height='48' alt=''><br><b>LumenDMX</b><br><sub>Your AI DMX lighting controller<br><code>lumendmx</code><br>✋ needs you</sub></td>
 <td align="center" valign="top" width="170"><img src='https://raw.githubusercontent.com/SergioAlexo/mediafetch/HEAD/src-tauri/icons/128x128.png' width='48' height='48' alt=''><br><b>MediaFetch</b><br><sub>Your media download app<br><code>mediafetch</code><br>✋ needs you</sub></td>
 </tr>
 </table>

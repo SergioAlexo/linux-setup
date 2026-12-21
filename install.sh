@@ -272,6 +272,14 @@ install_appimage() { # install_appimage <file> <name>
   printf '[Desktop Entry]\nType=Application\nName=%s\nExec="%s"\nTerminal=false\nCategories=AudioVideo;\n' "$2" "$bin" > "$apps/$2.desktop"
 }
 
+step_lumendmx() {
+  say "LumenDMX"
+  sudo usermod -aG dialout "$USER" # the USB-to-DMX adapter is a serial port
+  local u; u=$(release_asset SergioAlexo/lumendmx)
+  [ -z "$u" ] && { need_manual "LumenDMX: no Linux release published yet. Build it: git clone https://github.com/SergioAlexo/lumendmx && cd lumendmx && npm install && npm run tauri build (needs Rust, Node, webkit2gtk-4.1 and libudev headers). Log out/in for the dialout group"; return; }
+  install_asset "$u" lumendmx
+}
+
 step_ddj1000() {
   say "Pioneer DDJ-1000"
   echo "No driver needed on Linux: it's USB class-compliant audio/MIDI. Mixxx has a built-in mapping."
@@ -350,7 +358,7 @@ EOF
 
 # ---- run ---------------------------------------------------------------------
 ALL=(base docker zed 7zip cryptomator brave firefox thunderbird telegram claude reaper vital resolve freecad shutter
-     mediafetch mtc affinity mixxx vlc aimp gimp inkscape libreoffice okular pdfarranger librecad steam blender krita virtualbox gparted git qflipper desktoptools localsend filezilla minecraft obs digikam ddj1000 focusrite laptop stremio odoo)
+     mediafetch mtc lumendmx affinity mixxx vlc aimp gimp inkscape libreoffice okular pdfarranger librecad steam blender krita virtualbox gparted git qflipper desktoptools localsend filezilla minecraft obs digikam ddj1000 focusrite laptop stremio odoo)
 TARGETS=("${@:-${ALL[@]}}")
 [ $# -gt 0 ] && [[ " ${TARGETS[*]} " != *" base "* ]] && step_base
 for t in "${TARGETS[@]}"; do "step_$t" || warn "step $t had errors"; done
